@@ -78,11 +78,11 @@ final class Content {
     static let posNames = ["noun": "noun", "verb": "verb", "adj": "adjective", "adv": "adverb",
                            "pron": "pronoun", "prep": "preposition", "conj": "conjunction",
                            "num": "numeral", "particle": "particle", "intj": "interjection", "det": "determiner"]
-    static let fields = ["government", "legal", "business", "technology", "medicine", "film", "tennis"]
-    static let fieldNames = ["government": "Government", "legal": "Legal", "business": "Business",
+    static let fields = ["government", "jobs", "legal", "business", "technology", "medicine", "film", "tennis"]
+    static let fieldNames = ["government": "Government", "jobs": "Job search", "legal": "Legal", "business": "Business",
                              "technology": "Technology", "medicine": "Medicine", "film": "Film",
                              "tennis": "Tennis", "general": "General"]
-    static let fieldIcons = ["government": "building.columns", "legal": "scale.3d", "business": "briefcase",
+    static let fieldIcons = ["government": "building.columns", "jobs": "doc.text.magnifyingglass", "legal": "scale.3d", "business": "briefcase",
                              "technology": "cpu", "medicine": "cross.case", "film": "film",
                              "tennis": "tennisball", "general": "text.bubble"]
     static let levels = ["A1", "A2", "B1", "B2", "C1"]

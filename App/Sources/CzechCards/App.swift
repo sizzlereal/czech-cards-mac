@@ -49,8 +49,8 @@ struct RootView: View {
                     ForEach(Content.fields, id: \.self) { f in
                         HStack {
                             Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag")
-                                .opacity(store.isPlus ? 1 : 0.45)
-                            if !store.isPlus { Spacer(); Image(systemName: "lock.fill").font(.caption).foregroundStyle(.secondary) }
+                                .opacity(FreeTier.allows(field: f) ? 1 : 0.45)
+                            if !FreeTier.allows(field: f) { Spacer(); Image(systemName: "lock.fill").font(.caption).foregroundStyle(.secondary) }
                         }
                         .tag(Screen.field(f))
                     }

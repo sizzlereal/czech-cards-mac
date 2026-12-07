@@ -5,7 +5,7 @@ struct StudyView: View {
     let mode: StudyMode
     @ObservedObject private var store = Store.shared
     var body: some View {
-        if case .field = mode, !FreeTier.allowsFieldDrills {
+        if case .field(let f) = mode, !FreeTier.allows(field: f) {
             PaywallView(inline: true).navigationTitle(mode.title)
         } else {
             StudySession(mode: mode).id(store.isPlus)

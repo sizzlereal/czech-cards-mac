@@ -109,7 +109,7 @@ struct WordDetail: View {
         let s = progress.state(word.id)
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if !FreeTier.allows(word: word.id) { PlusBanner(text: "This word is part of Czech Cards Plus. The free version teaches the 2,000 most common words.") }
+                if !FreeTier.allows(word: word.id) { PlusBanner(text: "This word is part of Czech Cards Plus. The free version teaches the 2,000 most common words and every Government and Job search word.") }
                 HStack(alignment: .firstTextBaseline) {
                     Headword(word.lemma, size: 36)
                     SpeakButton(text: word.lemma)

@@ -35,8 +35,8 @@ struct PhoneRootView: View {
                             NavigationLink(destination: StudyView(mode: .field(f))) {
                                 HStack {
                                     Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag")
-                                        .opacity(store.isPlus ? 1 : 0.45)
-                                    if !store.isPlus { Spacer(); PlusBadge() }
+                                        .opacity(FreeTier.allows(field: f) ? 1 : 0.45)
+                                    if !FreeTier.allows(field: f) { Spacer(); PlusBadge() }
                                 }
                             }
                         }

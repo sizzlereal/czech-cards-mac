@@ -2,16 +2,24 @@ import SwiftUI
 import StoreKit
 
 /// What the free version includes: the 2,000 most common words (every A1 and A2 word
-/// and the start of B1) and the phrases built only from them. Everything else is shown
+/// and the start of B1), every word, phrase and drill in the free fields (Government and
+/// Job search), and the phrases built only from free words. Everything else is shown
 /// greyed out with a lock, and opens the Czech Cards Plus offer.
 enum FreeTier {
     static let wordLimit = 2000
+    static let freeFields: Set<String> = ["government", "jobs"]
+    /// Words beyond the limit that are free because they belong to a free field.
+    static let freeFieldWords: Set<Int> = Set(Content.shared.words
+        .filter { $0.id > wordLimit && !freeFields.isDisjoint(with: $0.fields) }.map(\.id))
 
     @MainActor static var isPlus: Bool { Store.shared.isPlus }
-    @MainActor static func allows(word id: Int) -> Bool { isPlus || id <= wordLimit }
-    @MainActor static func allows(phrase p: Phrase) -> Bool { isPlus || p.maxRank <= wordLimit }
-    /// Field drills are part of Plus.
-    @MainActor static var allowsFieldDrills: Bool { isPlus }
+    static func isFree(word id: Int) -> Bool { id <= wordLimit || freeFieldWords.contains(id) }
+    @MainActor static func allows(word id: Int) -> Bool { isPlus || isFree(word: id) }
+    @MainActor static func allows(phrase p: Phrase) -> Bool {
+        isPlus || p.maxRank <= wordLimit || freeFields.contains(p.field)
+    }
+    /// Field drills are part of Plus, except the free fields.
+    @MainActor static func allows(field: String) -> Bool { isPlus || freeFields.contains(field) }
 }
 
 /// Czech Cards Plus: one auto-renewing monthly subscription (StoreKit 2).
@@ -138,10 +146,10 @@ struct PaywallView: View {
     private var marketing: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Czech Cards Plus").font(.largeTitle.bold()).frame(maxWidth: .infinity)
-            Text("Free: the 2,000 most common words, including every A1 and A2 word. Plus unlocks the rest.")
+            Text("Free: the 2,000 most common words, including every A1 and A2 word, plus the Government and Job search drills. Plus unlocks the rest.")
                 .foregroundStyle(.secondary).frame(maxWidth: .infinity).multilineTextAlignment(.center)
             feature("character.book.closed", "All 10,000 words", "Up to C2, with their phrases and example sentences.")
-            feature("briefcase", "Field drills", "Government, Legal, Business, Technology, Medicine, Film and Tennis.")
+            feature("briefcase", "Every field drill", "Legal, Business, Technology, Medicine, Film and Tennis, on top of the free Government and Job search.")
             feature("calendar.badge.plus", "New word lists every month", "Downloaded into the app as they come out.")
             feature("laptopcomputer.and.iphone", "iPhone, iPad and Mac", "One subscription for all your devices.")
         }
