@@ -1,6 +1,19 @@
 import SwiftUI
 
+/// Starts a fresh session when Czech Cards Plus is bought or ends, so the pool matches.
 struct StudyView: View {
+    let mode: StudyMode
+    @ObservedObject private var store = Store.shared
+    var body: some View {
+        if case .field = mode, !FreeTier.allowsFieldDrills {
+            PaywallView(inline: true).navigationTitle(mode.title)
+        } else {
+            StudySession(mode: mode).id(store.isPlus)
+        }
+    }
+}
+
+struct StudySession: View {
     @StateObject private var engine: StudyEngine
     @ObservedObject private var progress = ProgressStore.shared
 

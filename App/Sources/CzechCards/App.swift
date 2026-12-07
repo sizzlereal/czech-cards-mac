@@ -33,6 +33,7 @@ enum Screen: Hashable {
 
 struct RootView: View {
     @ObservedObject private var progress = ProgressStore.shared
+    @ObservedObject private var store = Store.shared
     @State private var screen: Screen?
 
     var body: some View {
@@ -46,7 +47,12 @@ struct RootView: View {
                 }
                 SwiftUI.Section("Field drills") {
                     ForEach(Content.fields, id: \.self) { f in
-                        Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag").tag(Screen.field(f))
+                        HStack {
+                            Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag")
+                                .opacity(store.isPlus ? 1 : 0.45)
+                            if !store.isPlus { Spacer(); Image(systemName: "lock.fill").font(.caption).foregroundStyle(.secondary) }
+                        }
+                        .tag(Screen.field(f))
                     }
                 }
                 SwiftUI.Section("Library") {

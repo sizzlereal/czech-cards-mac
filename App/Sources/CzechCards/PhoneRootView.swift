@@ -6,6 +6,7 @@ struct PhoneRootView: View {
     @State private var tab = 0
     @State private var showPlacement = false
     @ObservedObject private var progress = ProgressStore.shared
+    @ObservedObject private var store = Store.shared
 
     var body: some View {
         TabView(selection: $tab) {
@@ -32,7 +33,11 @@ struct PhoneRootView: View {
                     SwiftUI.Section("Field drills") {
                         ForEach(Content.fields, id: \.self) { f in
                             NavigationLink(destination: StudyView(mode: .field(f))) {
-                                Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag")
+                                HStack {
+                                    Label(Content.fieldNames[f] ?? f, systemImage: Content.fieldIcons[f] ?? "tag")
+                                        .opacity(store.isPlus ? 1 : 0.45)
+                                    if !store.isPlus { Spacer(); PlusBadge() }
+                                }
                             }
                         }
                     }

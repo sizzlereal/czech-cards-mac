@@ -41,9 +41,12 @@ struct WordListView: View {
                                 Text(w.lemma).bold().lineLimit(1).minimumScaleFactor(0.6)
                                 Text(w.gloss).font(.callout).foregroundStyle(.secondary).lineLimit(1)
                             }
+                            .opacity(FreeTier.allows(word: w.id) ? 1 : 0.45)
                             Spacer()
-                            let st = progress.status(w.id)
-                            if st != .new { Text(st.rawValue).font(.caption).foregroundStyle(st.color) }
+                            if !FreeTier.allows(word: w.id) { PlusBadge() } else {
+                                let st = progress.status(w.id)
+                                if st != .new { Text(st.rawValue).font(.caption).foregroundStyle(st.color) }
+                            }
                         }
                     }
                 }
@@ -69,12 +72,16 @@ struct WordListView: View {
                 .labelsHidden().padding(10)
                 Table(filtered, selection: $selected) {
                     TableColumn("#") { Text("\($0.id)").monospacedDigit().foregroundStyle(.secondary) }.width(48)
-                    TableColumn("Czech") { Text($0.lemma).bold() }
-                    TableColumn("English") { Text($0.gloss) }
+                    TableColumn("Czech") { Text($0.lemma).bold().opacity(FreeTier.allows(word: $0.id) ? 1 : 0.45) }
+                    TableColumn("English") { Text($0.gloss).opacity(FreeTier.allows(word: $0.id) ? 1 : 0.45) }
                     TableColumn("Level") { Text($0.level) }.width(40)
                     TableColumn("Status") { w in
-                        let s = progress.status(w.id)
-                        Text(s.rawValue).foregroundStyle(s.color)
+                        if FreeTier.allows(word: w.id) {
+                            let s = progress.status(w.id)
+                            Text(s.rawValue).foregroundStyle(s.color)
+                        } else {
+                            Label("Plus", systemImage: "lock.fill").foregroundStyle(.secondary)
+                        }
                     }.width(70)
                 }
             }
@@ -102,6 +109,7 @@ struct WordDetail: View {
         let s = progress.state(word.id)
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if !FreeTier.allows(word: word.id) { PlusBanner(text: "This word is part of Czech Cards Plus. The free version teaches the 2,000 most common words.") }
                 HStack(alignment: .firstTextBaseline) {
                     Headword(word.lemma, size: 36)
                     SpeakButton(text: word.lemma)
@@ -164,7 +172,9 @@ struct PhraseListView: View {
                         Text(p.cs).font(.body.weight(.medium)).textSelection(.enabled)
                         Text(p.en).foregroundStyle(.secondary)
                     }
+                    .opacity(FreeTier.allows(phrase: p) ? 1 : 0.45)
                     Spacer()
+                    if !FreeTier.allows(phrase: p) { PlusBadge() }
                     Text([p.register == "neutral" ? nil : p.register, p.level].compactMap { $0 }.joined(separator: " · "))
                         .font(.caption).foregroundStyle(.secondary)
                     SpeakButton(text: p.cs, small: true)
@@ -189,6 +199,7 @@ struct SettingsView: View {
             #if os(iOS)
             ListTitleRow(text: "Settings")
             #endif
+            PlusSettingsRow()
             Toggle("Speak Czech automatically", isOn: $autoplay)
             Toggle("Show photos on review cards too (not just the first time)", isOn: $imagesAlways)
             Stepper("New words in progress at once: \(maxInFlight)", value: $maxInFlight, in: 3...20)
@@ -201,6 +212,11 @@ struct SettingsView: View {
             #if os(macOS)
             LabeledContent("Progress file", value: "~/Library/Application Support/CzechCards/progress.sqlite")
             #endif
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Word data").font(.headline)
+                Text("Word ranking: Czech National Corpus, SYN2015 frequency list (ČNK, CC BY-NC-SA). Meanings and forms: English Wiktionary (CC BY-SA). Example sentences: Tatoeba (CC BY 2.0 FR). Photos: Wikipedia.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Button("Reset all progress…", role: .destructive) { confirmReset = true }
         }
         .formStyle(.grouped)

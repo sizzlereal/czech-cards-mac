@@ -72,7 +72,9 @@ final class StudyEngine: ObservableObject {
 
     // MARK: - Pool for this mode
 
-    private lazy var pool: [Int] = {
+    private lazy var pool: [Int] = allPool.filter { FreeTier.allows(word: $0) }
+
+    private lazy var allPool: [Int] = {
         switch mode {
         case .main, .phrases: return content.words.map(\.id)
         case .field(let f): return content.words.filter { $0.fields.contains(f) }.map(\.id)
@@ -87,7 +89,7 @@ final class StudyEngine: ObservableObject {
         case .field(let f): return content.phrases.filter { $0.field == f }
         default: return content.phrases
         }
-    }()
+    }().filter { FreeTier.allows(phrase: $0) }
 
     // MARK: - Choosing the next item
 

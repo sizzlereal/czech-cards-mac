@@ -2,7 +2,9 @@
 
 Flashcards for English speakers learning Czech: the 10,000 most useful words, weighted toward government correspondence, law, business, technology, medicine, film and tennis.
 
-Free. Requires macOS 14 Sonoma or later on an Apple silicon Mac.
+Free: the 2,000 most common words, including every A1 and A2 word, with their phrases. The rest of the 10,000 words and the field drills are shown greyed out; they are part of Czech Cards Plus, sold in the App Store version for iPhone, iPad and Mac.
+
+Requires macOS 14 Sonoma or later on an Apple silicon Mac.
 
 ## Download
 
@@ -16,7 +18,7 @@ The app isn't notarized by Apple yet, so the installer also clears the download 
 
 - **One card per word.** *být* is one word; its forms (jsem, jsi, je, byl…) are taught inside the card and tested with "pick the right form" questions in real sentences.
 - **Almost no typing.** New word with photo, Czech → English and English → Czech multiple choice, listening, flip card, pick the form, phrase meaning both ways, build the sentence from tiles, formal vs. informal.
-- **Your topics.** Drill Government, Legal, Business, Technology, Medicine, Film or Tennis on their own.
+- **Your topics (Plus).** Drill Government, Legal, Business, Technology, Medicine, Film or Tennis on their own.
 - **Phrases take over** from about 10% of cards at the start to about 45% after roughly 2,000 words.
 - **Photos only when they're right:** the Czech and English Wikipedia articles must describe the same thing.
 - **Learned means learned:** right in both directions, at least 3 times, over 7+ days.
